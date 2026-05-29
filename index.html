@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Portfolio - Ishu</title>
+    <style>
+        :root {
+            /* New Professional Slate-Blue & Corporate Charcoal Theme */
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-dark: #1e293b; /* Sleek Slate Gray instead of stark black */
+            --primary: #3b82f6; /* Modern Electric Blue */
+            --primary-dark: #0f172a; /* Deep Charcoal */
+            --primary-light: #f0fdf4; /* Light background accent */
+            --border-light: #cbd5e1;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            /* Soft professional gradient background */
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+            margin: 0;
+            padding: 50px 20px;
+            line-height: 1.6;
+        }
+
+        .portfolio-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.02);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Modernized Cover Page Banner */
+        .cover-page {
+            background-color: var(--bg-dark);
+            /* Dynamic grid backdrop pattern */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #ffffff;
+            padding: 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .cover-content {
+            flex: 1;
+        }
+
+        .profile-photo-container {
+            width: 170px;
+            height: 170px;
+            border-radius: 16px; /* Modern soft-square look instead of standard circle */
+            overflow: hidden;
+            border: 4px solid var(--primary);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transform: rotate(2deg); /* Artistic slight tilt */
+            flex-shrink: 0;
+            background-color: #e2e8f0;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .cover-page .accent-bar {
+            width: 45px;
+            height: 5px;
+            background-color: var(--primary);
+            margin-bottom: 15px;
+            border-radius: 2px;
+        }
+
+        .cover-page h1 {
+            font-size: 34pt;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 5px 0;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .cover-page .subtitle {
+            font-size: 13pt;
+            color: #60a5fa;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cover-page .tagline {
+            font-size: 11pt;
+            color: #94a3b8;
+            max-width: 500px;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Inner Body Content Grid styling */
+        .portfolio-body {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+            margin: 0 0 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, #cbd5e1, transparent);
+        }
+
+        /* About Me Block background */
+        .about-card {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+            border-left: 4px solid var(--primary);
+            padding: 20px 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .about-text {
+            font-size: 10.5pt;
+            color: var(--text-main);
+            text-align: justify;
+            margin: 0;
+        }
+
+        /* Services Grid Layout */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            border-radius: 8px 8px 0 0;
+            transition: background 0.2s ease;
+        }
+
+        .service-card:hover::before {
+            background: var(--primary);
+        }
+
+        .service-title {
+            font-size: 11pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-desc {
+            font-size: 9.5pt;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Skills Layout */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+            font-size: 9pt;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Sample Work Section Layout */
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .sample-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .sample-preview {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            height: 120px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32pt;
+        }
+
+        .sample-title {
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+        }
+
+        .sample-tag {
+            font-size: 8pt;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Why Choose Me section layout changes */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .feature-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .feature-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-title::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: 900;
+        }
+
+        .feature-desc {
+            font-size: 9pt;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Dynamic Footer Banner Layout */
+        .contact-section {
+            background-color: var(--primary-dark);
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('image_e260be.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 40px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .contact-title {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+        }
+
+        .contact-subtitle {
+            font-size: 10pt;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 9.5pt;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Viewports Optimization */
+        @media (max-width: 650px) {
+            body {
+                padding: 15px 10px;
+            }
+            .cover-page {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 20px;
+                gap: 20px;
+            }
+            .profile-photo-container {
+                width: 140px;
+                height: 140px;
+                transform: none;
+            }
+            .cover-page .accent-bar {
+                margin: 0 auto 15px auto;
+            }
+            .portfolio-body, .contact-section {
+                padding: 30px 20px;
+            }
+            .cover-page h1 {
+                font-size: 26pt;
+            }
+            .contact-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-links {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-container">
+        
+        <!-- Cover Page Section -->
+        <div class="cover-page">
+            <div class="cover-content">
+                <div class="accent-bar"></div>
+                <h1>Ishu</h1>
+                <div class="subtitle">Freelance Document & Typing Specialist</div>
+                <p class="tagline">“Professional typing, formatting, and document services”</p>
+            </div>
+            <div class="profile-photo-container">
+                <img src="C:\Users\ramya\OneDrive\Pictures\Screenshots\Screenshot 2026-05-29 183735.png" alt="Ishu Profile Photo" class="profile-photo">
+            </div>
+        </div>
+
+        <div class="portfolio-body">
+            
+            <!-- About Me Section -->
+            <div class="section">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-card">
+                    <p class="about-text">
+                        I am a highly detail-oriented and punctual freelance specialist dedicated to delivering exceptional document typing, formatting, and presentation solutions. Expertly versed in Microsoft Word, Excel, PowerPoint, and Google Docs, I transform raw drafts and unorganized data into polished, corporate-ready materials. As a fast learner who prioritizes accuracy, I ensure your projects are completed cleanly and delivered strictly on schedule.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Services Offered Section -->
+            <div class="section">
+                <h2 class="section-title">Services Offered</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-title">📄 Assignment Typing</div>
+                        <p class="service-desc">Accurate typing from handwritten notes, scanned manuscripts, or audio recordings into neatly structured digital documents.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">🔄 PDF to Word Conversion</div>
+                        <p class="service-desc">Flawless conversion of PDF files to editable Word formats while fully preserving original layouts, fonts, and structures.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">💼 Resume Creation</div>
+                        <p class="service-desc">Tailoring and structuring clean, modern resumes that emphasize your professional experience and score high with ATS systems.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">📊 PowerPoint Presentations</div>
+                        <p class="service-desc">Designing highly engaging, professional corporate slide decks, educational presentations, and investor pitch decks.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">🛠️ Document Formatting</div>
+                        <p class="service-desc">Standardizing headers, footers, styles, table of contents, and numbering systems for extensive corporate or academic reports.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">⌨️ Data Entry & Projects</div>
+                        <p class="service-desc">Organizing complex information systematically into Microsoft Excel spreadsheets or Google Sheets with maximum data integrity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section">
+                <h2 class="section-title">Core Skills</h2>
+                <div class="skills-list">
+                    <span class="skill-badge">Microsoft Word</span>
+                    <span class="skill-badge">Microsoft Excel</span>
+                    <span class="skill-badge">Microsoft PowerPoint</span>
+                    <span class="skill-badge">Google Docs</span>
+                    <span class="skill-badge">PDF Editing</span>
+                    <span class="skill-badge">Fast Typing</span>
+                    <span class="skill-badge">Professional Formatting</span>
+                    <span class="skill-badge">Attention to Detail</span>
+                </div>
+            </div>
+
+            <!-- Sample Work Previews Section -->
+            <div class="section">
+                <h2 class="section-title">Sample Work Previews</h2>
+                <div class="samples-grid">
+                    <div class="sample-box">
+                        <div class="sample-preview">📝</div>
+                        <h3 class="sample-title">Assignment Doc</h3>
+                        <span class="sample-tag">Academic</span>
+                    </div>
+                    <div class="sample-box">
+                        <div class="sample-preview">👔</div>
+                        <h3 class="sample-title">Resume Design</h3>
+                        <span class="sample-tag">Professional</span>
+                    </div>
+                    <div class="sample-box">
+                        <div class="sample-preview">📈</div>
+                        <h3 class="sample-title">Project Report</h3>
+                        <span class="sample-tag">Corporate</span>
+                    </div>
+                    <div class="sample-box">
+                        <div class="sample-preview">💻</div>
+                        <h3 class="sample-title">PowerPoint Slide</h3>
+                        <span class="sample-tag">Presentation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Me Section -->
+            <div class="section">
+                <h2 class="section-title">Why Choose Me</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-title">Accurate Work</div>
+                        <p class="feature-desc">Meticulous verification ensures 100% precision across all drafts.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">On-Time Delivery</div>
+                        <p class="feature-desc">Prompt handovers strictly adhering to mutually agreed deadlines.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">Clean Formatting</div>
+                        <p class="feature-desc">Modern, elegant, and standard corporate typography rules.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">Friendly Comm.</div>
+                        <p class="feature-desc">Transparent project updates and highly responsive messaging.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">Affordable Pricing</div>
+                        <p class="feature-desc">Premium quality digital service tailored to fit budget constraints.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact & Hire Section -->
+        <div class="contact-section">
+            <div>
+                <h3 class="contact-title">Let's collaborate on your next project!</h3>
+                <p class="contact-subtitle">Available for continuous freelance contracts and one-time tasks.</p>
+            </div>
+            <div class="contact-links">
+                <a href="#" class="contact-link">🟢 Fiverr Profile</a>
+                <a href="mailto:ishu.freelance@example.com" class="contact-link">✉️ gishwarya2006@gmail.com</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
